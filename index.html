@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<title>Happy Anniversary 💜</title>
+<link href="https://fonts.googleapis.com/css2?family=Itim&display=swap" rel="stylesheet">
+
+<style>
+    body {
+        margin: 0;
+        font-family: 'Itim', cursive;
+        background: radial-gradient(circle at top, #e6d9ff, #b38bff);
+        overflow-x: hidden;
+    }
+
+    .container {
+        text-align: center;
+        padding: 40px 20px;
+        position: relative;
+        z-index: 2;
+    }
+
+    h1 {
+        font-size: 3rem;
+        color: #6a3dc4;
+    }
+
+    .subtitle {
+        font-size: 1.3rem;
+        color: #4b2a7a;
+        margin-bottom: 30px;
+    }
+
+    .card {
+        background: rgba(255,255,255,0.9);
+        border-radius: 25px;
+        padding: 25px;
+        max-width: 500px;
+        margin: 20px auto;
+        box-shadow: 0 10px 30px rgba(90,40,150,0.25);
+    }
+
+    .days {
+        font-size: 2.4rem;
+        color: #7a3cff;
+        margin: 10px 0;
+    }
+
+    .btn {
+        margin-top: 20px;
+        padding: 12px 25px;
+        font-size: 1.2rem;
+        border: none;
+        border-radius: 30px;
+        background: linear-gradient(135deg, #9f7aea, #c084fc);
+        color: white;
+        cursor: pointer;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        transition: transform 0.2s;
+    }
+
+    .btn:hover {
+        transform: scale(1.05);
+    }
+
+    /* popup letter */
+    .overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(60,20,100,0.6);
+        display: none;
+        justify-content: center;
+        align-items: center;
+        z-index: 5;
+    }
+
+    .letter {
+        background: #fff;
+        border-radius: 25px;
+        padding: 30px;
+        max-width: 400px;
+        text-align: center;
+        animation: pop 0.4s ease;
+    }
+
+    @keyframes pop {
+        0% { transform: scale(0.7); opacity: 0; }
+        100% { transform: scale(1); opacity: 1; }
+    }
+
+    .letter h2 {
+        color: #7a3cff;
+    }
+
+    .close {
+        margin-top: 20px;
+        background: #7a3cff;
+    }
+
+    footer {
+        margin-top: 40px;
+        color: #3d1f66;
+        font-size: 1.1rem;
+    }
+
+    /* stars */
+    .star {
+        position: fixed;
+        color: white;
+        opacity: 0.8;
+        animation: twinkle 4s linear infinite;
+    }
+
+    @keyframes twinkle {
+        0% { opacity: 0; transform: translateY(0); }
+        50% { opacity: 1; }
+        100% { opacity: 0; transform: translateY(100vh); }
+    }
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Happy Anniversary 💜</h1>
+    <div class="subtitle">
+        ตั้งแต่วันที่ 20 ตุลาคม ทุกวันมีการทะเลาะเสมอ ✨
+    </div>
+
+    <div class="card">
+        <div>เราคบกันมาแล้ว</div>
+        <div class="days" id="daysTogether">91 วัน ✨</div>
+        <div>
+            ขอบคุณ 91 วันที่มีอ้วนอยู่ข้างๆ 🤍
+        </div>
+
+        <button class="btn" onclick="openLetter()">💌 เปิดจดหมายของน้องอิ๋งซิ</button>
+    </div>
+
+    <footer>
+        รักอ้วนมากกว่าทุกอย่างที่เค้าชอบ 🌙✨
+    </footer>
+</div>
+
+<!-- letter -->
+<div class="overlay" id="overlay">
+    <div class="letter">
+        <h2>ถึงพี่ดาวนี่ของอิ๋ง🐽</h2>
+        <p>
+            91 วันอาจดูไม่นานน้าแต่เค้าน่ะนะรักอ้วนมากๆ
+            โคตรจะรักอ้วนเลย อยากมีอ้วนไปนานๆ ทำตัวไม่น่ารักกันไปบ้าง
+            ทะเลาะกันหนักเบาไปบ้าง แต่เราก็ไม่เคยปล่อยมือกันเลยเก่งแท้
+            เรามาเรียนรู้ไปด้วยกันเนาะ อะไรที่ไม่ดีก็ค่อยๆปรับกันไป จับมือกันแบบนี้นานๆ
+            อยากให้อ้วนน่ารักแบบนี้ ไปตลอดที่คบกันเลย เค้โคตรจะรักอ้วนเลยอ่ะแม่งงง 
+            มาเรียนรู้กันและกันไปนานๆจนมันมั่นคงเลยนะ เด็กอ้วน ❤️🐽 
+            <br><br>
+            อยู่ด้วยกันไปนานๆ นะ 
+        </p>
+        <button class="btn close" onclick="closeLetter()">ปิดจดหมาย</button>
+    </div>
+</div>
+
+<script>
+    // แสดงจำนวนวันแบบตายตัว
+    document.getElementById("daysTogether").innerText = "91 วัน ✨";
+
+    function openLetter() {
+        document.getElementById("overlay").style.display = "flex";
+    }
+
+    function closeLetter() {
+        document.getElementById("overlay").style.display = "none";
+    }
+
+    // ดาวลอย
+    setInterval(() => {
+        const star = document.createElement("div");
+        star.className = "star";
+        star.innerText = "⭐";
+        star.style.left = Math.random() * 100 + "vw";
+        star.style.fontSize = (Math.random() * 10 + 10) + "px";
+        star.style.animationDuration = (Math.random() * 3 + 3) + "s";
+        document.body.appendChild(star);
+
+        setTimeout(() => star.remove(), 5000);
+    }, 300);
+</script>
+
+</body>
+</html>
